@@ -6,7 +6,7 @@ def check_header_guard(file):
     stack = []
     issues = []
 
-    with open(file) as f:
+    with open(file, encoding="utf-8", errors="ignore") as f:
         lines = f.readlines()
 
     for i, line in enumerate(lines, 1):
@@ -27,7 +27,7 @@ def check_header_guard(file):
     return issues
 
 def check_header_guard_strict(file):
-    with open(file) as f:
+    with open(file, encoding="utf-8", errors="ignore") as f:
         content = f.read()
 
     ifndef = re.search(r'#ifndef\s+(LLVM_LIBC_\w+)', content)
